@@ -1,0 +1,18 @@
+# Titanic Survival Prediction System
+# Student: Oluwalase Soboyejo
+# Matric Number: 23CD034363
+
+# Web Framework
+Flask==3.0.0
+Werkzeug==3.0.1
+
+# Machine Learning
+scikit-learn==1.3.2
+joblib==1.3.2
+
+# Data Processing
+pandas==2.1.4
+numpy==1.26.2
+
+# For deployment
+gunicorn==21.2.0

@@ -1,0 +1,63 @@
+=============================================================================
+TITANIC SURVIVAL PREDICTION SYSTEM - DEPLOYMENT INFORMATION
+=============================================================================
+
+Name: Oluwalase Soboyejo
+
+Matric Number: 23CD034363
+
+Machine Learning Algorithm Used: Random Forest Classifier
+
+Model Persistence Method Used: Joblib
+
+Live URL of Hosted Application: [TO BE UPDATED AFTER DEPLOYMENT]
+(Deploy to Render.com, PythonAnywhere, Streamlit Cloud, Vercel, or Scorac.com)
+
+GitHub Repository Link: https://github.com/jothamsl/Titanic_Project_OluwalaseSoboyejo_23CD034363
+
+=============================================================================
+FEATURES USED (5 Input Features):
+=============================================================================
+1. Pclass   - Passenger Class (1st, 2nd, or 3rd)
+2. Sex      - Gender (male or female)
+3. Age      - Age in years
+4. Fare     - Ticket fare price
+5. Embarked - Port of Embarkation (C = Cherbourg, Q = Queenstown, S = Southampton)
+
+Target Variable: Survived (0 = Did Not Survive, 1 = Survived)
+
+=============================================================================
+PROJECT STRUCTURE:
+=============================================================================
+/Titanic_Project_OluwalaseSoboyejo_23CD034363/
+├── app.py                              # Flask web application
+├── requirements.txt                    # Python dependencies
+├── Titanic_hosted_webGUI_link.txt      # This file
+├── /model/
+│   ├── model_building.py               # Model development script
+│   ├── titanic_survival_model.pkl      # Trained model
+│   ├── scaler.pkl                      # StandardScaler
+│   ├── encoders.pkl                    # Label encoders
+│   └── feature_info.pkl                # Feature information
+├── /static/
+│   └── style.css                       # Stylesheet
+└── /templates/
+    └── index.html                      # Web interface template
+
+=============================================================================
+DEPLOYMENT INSTRUCTIONS:
+=============================================================================
+1. Install dependencies: pip install -r requirements.txt
+2. Train the model: python model/model_building.py
+3. Run locally: python app.py
+4. Access at: http://localhost:5000
+
+For production deployment on Render.com:
+- Connect GitHub repository
+- Set build command: pip install -r requirements.txt
+- Set start command: gunicorn app:app
+
+=============================================================================
+Course: CSC334 - Python II
+Submission Deadline: Friday, February 5, 2026, 11:59 PM
+=============================================================================

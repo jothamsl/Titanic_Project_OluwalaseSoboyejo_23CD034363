@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titanic Survival Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚢 Titanic Survival Prediction</h1>
+            <p class="subtitle">Predict whether a passenger would have survived the Titanic disaster</p>
+        </header>
+
+        <main>
+            <form action="/predict" method="POST" class="prediction-form">
+                <div class="form-group">
+                    <label for="pclass">Passenger Class</label>
+                    <select id="pclass" name="pclass" required>
+                        <option value="">Select Class</option>
+                        <option value="1" {% if pclass == 1 %}selected{% endif %}>1st Class (Upper)</option>
+                        <option value="2" {% if pclass == 2 %}selected{% endif %}>2nd Class (Middle)</option>
+                        <option value="3" {% if pclass == 3 %}selected{% endif %}>3rd Class (Lower)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="sex">Sex</label>
+                    <select id="sex" name="sex" required>
+                        <option value="">Select Sex</option>
+                        <option value="male" {% if sex == 'male' %}selected{% endif %}>Male</option>
+                        <option value="female" {% if sex == 'female' %}selected{% endif %}>Female</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age (years)</label>
+                    <input type="number" id="age" name="age" min="0" max="120" step="0.5"
+                           placeholder="Enter age" required
+                           value="{{ age if age else '' }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="fare">Fare (£)</label>
+                    <input type="number" id="fare" name="fare" min="0" step="0.01"
+                           placeholder="Enter fare amount" required
+                           value="{{ fare if fare else '' }}">
+                    <small class="hint">Typical range: £7 - £512</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="embarked">Port of Embarkation</label>
+                    <select id="embarked" name="embarked" required>
+                        <option value="">Select Port</option>
+                        <option value="C" {% if embarked == 'C' %}selected{% endif %}>Cherbourg (C)</option>
+                        <option value="Q" {% if embarked == 'Q' %}selected{% endif %}>Queenstown (Q)</option>
+                        <option value="S" {% if embarked == 'S' %}selected{% endif %}>Southampton (S)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="predict-btn">Predict Survival</button>
+            </form>
+
+            {% if prediction_text %}
+            <div class="result-container {% if error %}error{% else %}{{ result_class }}{% endif %}">
+                <h2>Prediction Result</h2>
+                {% if error %}
+                    <p class="error-message">{{ prediction_text }}</p>
+                {% else %}
+                    <div class="result">
+                        <p class="prediction-label">
+                            {% if result_class == 'survived' %}
+                                ✅ {{ prediction_text }}
+                            {% else %}
+                                ❌ {{ prediction_text }}
+                            {% endif %}
+                        </p>
+                        <p class="probability">Confidence: {{ probability }}</p>
+                    </div>
+                {% endif %}
+            </div>
+            {% endif %}
+        </main>
+
+        <footer>
+            <div class="info-section">
+                <h3>About This Project</h3>
+                <p>This application uses a <strong>Random Forest Classifier</strong> trained on the Titanic dataset
+                   to predict passenger survival. The model considers 5 key features:</p>
+                <ul>
+                    <li><strong>Passenger Class</strong> - Socio-economic status indicator</li>
+                    <li><strong>Sex</strong> - Gender of the passenger</li>
+                    <li><strong>Age</strong> - Age in years</li>
+                    <li><strong>Fare</strong> - Ticket price paid</li>
+                    <li><strong>Embarked</strong> - Port of embarkation</li>
+                </ul>
+            </div>
+            <div class="credits">
+                <p><strong>Student:</strong> Oluwalase Soboyejo</p>
+                <p><strong>Matric Number:</strong> 23CD034363</p>
+                <p><strong>Course:</strong> CSC334 - Python II</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
