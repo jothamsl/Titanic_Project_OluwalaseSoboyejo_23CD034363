@@ -10,7 +10,7 @@ Machine Learning Algorithm Used: Random Forest Classifier
 
 Model Persistence Method Used: Joblib
 
-Live URL of Hosted Application: [TO BE UPDATED AFTER DEPLOYMENT]
+Live URL of Hosted Application: https://titanic-project-oluwalasesoboyejo.onrender.com
 (Deploy to Render.com, PythonAnywhere, Streamlit Cloud, Vercel, or Scorac.com)
 
 GitHub Repository Link: https://github.com/jothamsl/Titanic_Project_OluwalaseSoboyejo_23CD034363
